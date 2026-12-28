@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9e4e7">
+<title>لك وحدك ♥</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#68243d;--rose:#b52c55;--muted:#885769}
+body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 18% 15%,#fff5ee 0,transparent 44%),radial-gradient(ellipse at 85% 75%,#f6ccd9 0,transparent 52%),#f9e4e7;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;bottom:-50px;color:#cc4169;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(-18deg);opacity:0}12%{opacity:.32}85%{opacity:.23}100%{transform:translateY(-115vh) translateX(55px) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1;max-width:1120px;margin:auto;padding:28px 30px 36px}
+header{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 20px;border-bottom:1px solid #b76a8033}
+.brand{font-size:19px;font-weight:bold;letter-spacing:.02em}.brand b{color:#c52f59}
+.small{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;min-height:470px}
+.copy{padding:24px 12px 22px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #cb81965e;border-radius:99px;background:#fff7f55c;padding:8px 15px;font-size:13px;color:var(--rose)}
+h1{font-family:Georgia,Tahoma,serif;font-size:clamp(48px,7.5vw,92px);line-height:1.28;margin:20px 0 10px;font-weight:700;letter-spacing:-.05em}
+h1 span{color:var(--rose)}
+.intro{font-size:clamp(16px,2vw,21px);line-height:2;color:var(--muted);max-width:470px;margin:0 0 22px}
+button{font:inherit;cursor:pointer;border:0}
+.action{border-radius:50%;background:linear-gradient(135deg,#ffe9e6,#f3b6c8);color:white;width:86px;height:86px;box-shadow:0 8px 24px #a72b4933;font-size:44px;transition:transform .2s}
+.hug-area{text-align:center;padding:30px 12px}.hug-hearts{font-size:clamp(38px,6vw,72px);color:#c63c65;letter-spacing:8px;margin-bottom:24px}
+.action:hover{transform:translateY(-2px)}button:focus-visible{outline:3px solid #77213f;outline-offset:4px}
+.art{position:relative;direction:ltr;display:grid;place-items:center}
+.art:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffe7e8 15%,#f5b6c8 65%,#f4b9ca88 72%,transparent 73%);filter:blur(1px)}
+.bouquet{width:100%;max-width:500px;position:relative;overflow:visible;filter:drop-shadow(0 15px 14px #88314a24);animation: sway 6s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes sway{50%{transform:rotate(1.5deg) translateY(-4px)}}
+.timer{background:#fff8f5b8;border:1px solid #fff9;border-radius:26px;padding:23px 24px 20px;box-shadow:0 12px 35px #9f456315;backdrop-filter:blur(10px);text-align:center}
+.timer h2{font-size:22px;margin:0 0 5px}.date{font-size:13px;color:var(--muted);margin:0 0 17px}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:rtl}
+.unit{border-radius:16px;background:linear-gradient(150deg,#fff6f3,#f8dce3);padding:12px 4px;border:1px solid #e9b8c5}
+.number{display:block;font-family:Georgia,serif;font-variant-numeric:tabular-nums;font-size:clamp(26px,5vw,48px);line-height:1.2;color:#9d2449;direction:ltr}
+.label{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-top:20px}
+dialog{border:1px solid #f2b8c7;border-radius:26px;background:#fff5f2;color:var(--ink);padding:30px;max-width:min(440px,90vw);box-shadow:0 20px 70px #641d3950;text-align:center}
+dialog::backdrop{background:#54213966;backdrop-filter:blur(4px)}
+dialog h2{margin:6px 0 12px;color:var(--rose)}dialog p{line-height:2;font-size:18px}
+dialog{max-height:85vh;overflow:auto}dialog p{white-space:pre-line;text-align:right}
+.close{background:#f3d1dc;color:var(--ink);border-radius:99px;padding:10px 23px}
+.burst{position:fixed;pointer-events:none;z-index:5;color:#c32e58;animation:pop 1.4s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(180deg) scale(.4);opacity:0}}
+@media(max-width:700px){main{padding:18px 16px 24px}.hero{grid-template-columns:1fr;gap:0;min-height:0}.art{grid-row:1}.bouquet{max-width:330px}.copy{text-align:center;padding:0 0 22px}.intro{margin:0 auto 16px}h1{margin:12px 0 4px}.timer{padding:17px 12px}.units{gap:6px}.small{font-size:10px}header{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.float{opacity:.15;bottom:35%}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+<section class="hero">
+<div class="copy hug-area">
+<div class="hug-hearts" aria-hidden="true">♥ ♥ ♥</div>
+<button class="action" id="open" aria-label="افتح رسالة محمد">🫂</button>
+</div>
+<div class="art">
+<svg class="bouquet" viewBox="0 0 480 500" role="img" aria-label="بوكيه توليب أحمر ووردي ملفوف بورق وردي ومربوط بفيونكة">
+<defs>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#ff8991"/><stop offset=".26" stop-color="#e84459"/><stop offset=".62" stop-color="#b51035"/><stop offset=".83" stop-color="#d42a42"/><stop offset="1" stop-color="#780f2b"/></linearGradient>
+<linearGradient id="pink" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#ffe4e9"/><stop offset=".24" stop-color="#f9a2b9"/><stop offset=".58" stop-color="#e66b94"/><stop offset=".82" stop-color="#d45383"/><stop offset="1" stop-color="#a62d62"/></linearGradient>
+<linearGradient id="petalLight" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff" stop-opacity=".53"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="petalShade" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#641329" stop-opacity=".5"/><stop offset=".55" stop-color="#641329" stop-opacity="0"/><stop offset="1" stop-color="#641329" stop-opacity=".2"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a1bc81"/><stop offset=".5" stop-color="#537e55"/><stop offset="1" stop-color="#315945"/></linearGradient>
+<linearGradient id="wrap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1e7"/><stop offset=".52" stop-color="#efafbd"/><stop offset="1" stop-color="#c76d8b"/></linearGradient>
+<linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f590ae"/><stop offset=".5" stop-color="#b22d5a"/><stop offset="1" stop-color="#7e2149"/></linearGradient>
+<g id="tulip">
+<path d="M-24 -28 Q-26 -38 -22 -40 Q-13 -38 -8 -29 Q-3 -43 3 -47 Q14 -42 17 -29 Q24 -38 28 -37 Q32 -16 23 3 Q17 22 0 23 Q-20 20 -24 -5Z" fill="var(--petal)"/>
+<path d="M-9 -28 Q-4 -43 3 -47 Q15 -39 18 -19 Q13 4 0 13 Q-10 -6 -9 -28Z" fill="url(#petalShade)"/>
+<path d="M-24 -39 Q-11 -34 -4 -19 Q4 -3 4 16 Q-1 24 -10 19 Q-26 10 -28 -12 Q-30 -28 -24 -39Z" fill="var(--petal)"/>
+<path d="M-24 -39 Q-11 -34 -4 -19 Q4 -3 4 16 Q-1 24 -10 19 Q-26 10 -28 -12 Q-30 -28 -24 -39Z" fill="url(#petalLight)"/>
+<path d="M27 -38 Q30 -23 25 -7 Q22 12 11 19 Q3 25 -5 20 Q-1 1 8 -16 Q17 -32 27 -38Z" fill="var(--petal)"/>
+<path d="M27 -38 Q30 -23 25 -7 Q22 12 11 19 Q3 25 -5 20 Q-1 1 8 -16 Q17 -32 27 -38Z" fill="url(#petalShade)"/>
+<g fill="none" stroke="#fff" stroke-linecap="round">
+<path d="M-24 -36 Q-12 -24 -7 4 M-20 -31 Q-10 -17 -6 8 M-26 -24 Q-23 -1 -13 11 M23 -31 Q11 -12 5 13 M25 -23 Q20 -2 12 12" stroke-opacity=".19" stroke-width="1"/>
+<path d="M-24 -39 Q-14 -36 -8 -28 M27 -38 Q19 -34 14 -26" stroke-opacity=".4" stroke-width="1.4"/>
+</g>
+<path d="M-12 18 Q1 26 13 17" fill="none" stroke="#7e2440" stroke-opacity=".3" stroke-width="2"/>
+</g>
+</defs>
+<path d="M55 195 L180 234 L247 180 L318 226 L428 186 L302 417 L194 417Z" fill="url(#wrap)" stroke="#d88b9d" stroke-width="2"/>
+<g fill="none" stroke="#547c50" stroke-width="5" stroke-linecap="round">
+<path d="M116 151 Q157 272 247 398"/><path d="M161 101 Q185 270 249 400"/><path d="M218 81 Q222 270 251 402"/><path d="M276 99 Q265 270 253 400"/><path d="M333 120 Q301 270 255 400"/><path d="M376 165 Q322 290 257 401"/><path d="M181 176 Q213 300 249 400"/><path d="M280 171 Q272 280 253 400"/><path d="M228 148 Q242 280 252 400"/>
+</g>
+<g fill="url(#leaf)">
+<path d="M221 352 Q124 314 98 218 Q175 240 221 352Z"/>
+<path d="M230 350 Q156 247 164 195 Q211 244 230 350Z"/>
+<path d="M263 353 Q318 234 382 207 Q344 300 263 353Z"/>
+<path d="M249 337 Q249 223 308 187 Q300 275 249 337Z"/>
+<path d="M239 373 Q192 287 205 225 Q247 290 239 373Z"/>
+<path d="M266 376 Q321 290 350 275 Q324 343 266 376Z"/>
+</g>
+<g style="--petal:url(#red)">
+<use href="#tulip" transform="translate(116 151) rotate(-25)"/>
+<use href="#tulip" transform="translate(218 81) rotate(-7) scale(1.08)"/>
+<use href="#tulip" transform="translate(333 120) rotate(22)"/>
+<use href="#tulip" transform="translate(280 171) rotate(12) scale(1.08)"/>
+<use href="#tulip" transform="translate(181 176) rotate(-15)"/>
+</g>
+<g style="--petal:url(#pink)">
+<use href="#tulip" transform="translate(161 101) rotate(-18) scale(.98)"/>
+<use href="#tulip" transform="translate(276 99) rotate(12)"/>
+<use href="#tulip" transform="translate(376 165) rotate(29) scale(.93)"/>
+<use href="#tulip" transform="translate(228 148) rotate(-4) scale(1.08)"/>
+</g>
+<path d="M60 225 Q149 242 248 359 L263 420 L192 422 Q136 344 60 225Z" fill="url(#wrap)" stroke="#d88b9d" stroke-width="2"/>
+<path d="M423 215 Q336 243 248 359 L236 421 L305 423 Q370 324 423 215Z" fill="url(#wrap)" stroke="#d88b9d" stroke-width="2"/>
+<path d="M62 226 Q162 278 243 377 M422 216 Q322 280 256 376" fill="none" stroke="#fff4ec" stroke-width="3" opacity=".8"/>
+<path d="M193 418 Q246 405 305 421 L295 441 Q247 428 202 442Z" fill="url(#ribbon)"/>
+<path d="M248 427 Q206 394 190 414 Q185 440 244 433 Q210 446 199 479 L220 468 L226 483 Q237 453 252 433Z" fill="url(#ribbon)" stroke="#a83b61"/>
+<path d="M250 427 Q285 391 307 413 Q320 437 255 434 Q283 445 296 477 L276 468 L270 482 Q261 451 248 434Z" fill="url(#ribbon)" stroke="#a83b61"/>
+<ellipse cx="249" cy="429" rx="12" ry="9" fill="url(#ribbon)"/>
+<g fill="#ca4168" opacity=".7"><path d="M72 106 C58 94 52 106 72 120 C93 105 84 95 72 106Z"/><path d="M392 83 C381 73 375 85 392 96 C409 83 402 74 392 83Z"/><path d="M420 150 C412 143 407 151 420 160 C433 150 428 144 420 150Z"/></g>
+</svg>
+</div>
+</section>
+<section class="timer" aria-label="الوقت منذ بداية حكايتنا">
+<h2>احلى يوم فحياتنا</h2>
+<p class="date">12 يناير 2025 · الساعة 12:55 صباحًا</p>
+<div class="units" id="units">
+<div class="unit"><span class="number" id="days">0</span><span class="label">يوم</span></div>
+<div class="unit"><span class="number" id="hours">00</span><span class="label">ساعة</span></div>
+<div class="unit"><span class="number" id="minutes">00</span><span class="label">دقيقة</span></div>
+<div class="unit"><span class="number" id="seconds">00</span><span class="label">ثانية</span></div>
+</div>
+</section>
+<footer>صُنعت بحب ♥</footer>
+</main>
+<dialog id="letter">
+<div style="font-size:30px;color:#ba3157">♥</div>
+<h2>لحياتي دوللي</h2>
+<p>داليا انا بجد بحبك انت احلى واحده فالدنيا كلها واغلى ماليا انا بجد بعشقك من كل قلبي
+احنا لبعض يحبيبتي ومش لينا غير بعض وهفضل طول عمري عايش عشانك ومعاكي وعمري ما هتغير عليكي ابدا هفضل كل ثانيه احبك اكتر من اللي قبلها باضعاف وهفضل طول عمري جنبك يحبيبتي وهعمل كل حاجه فالدنيا عشانك وعشان نكون مع بعض
+عمرك ما تهوني عليا ولا يهون عليا زعلك يا نور عيني
+انت روح محمد
+محمد بيحبك اوي</p>
+<button class="close" id="close">اقفل الرسالة</button>
+</dialog>
+<script>
+const start = new Date(2025, 0, 12, 0, 55, 0).getTime();
+const pad = n => String(n).padStart(2,'0');
+function tick(){
+ const s=Math.max(0,Math.floor((Date.now()-start)/1000));
+ document.getElementById('days').textContent=Math.floor(s/86400);
+ document.getElementById('hours').textContent=pad(Math.floor(s/3600)%24);
+ document.getElementById('minutes').textContent=pad(Math.floor(s/60)%60);
+ document.getElementById('seconds').textContent=pad(s%60);
+}
+tick();setInterval(tick,1000);
+const hearts=document.getElementById('hearts');
+for(let i=0;i<34;i++){
+ const h=document.createElement('span');h.className='float';h.textContent='♥';
+ h.style.left=(i*37%100)+'%';h.style.fontSize=(10+(i*7%19))+'px';
+ h.style.animationDuration=(10+i%9)+'s';h.style.animationDelay=(-i*1.37)+'s';hearts.appendChild(h);
+}
+const letter=document.getElementById('letter');
+document.getElementById('open').addEventListener('click',e=>{
+ letter.showModal();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<22;i++){
+  const h=document.createElement('span');h.className='burst';h.textContent='♥';
+  h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';
+  h.style.setProperty('--dx',(Math.random()*320-160)+'px');
+  h.style.setProperty('--dy',(-50-Math.random()*210)+'px');
+  h.style.fontSize=(12+Math.random()*17)+'px';document.body.appendChild(h);
+  h.addEventListener('animationend',()=>h.remove());
+ }
+});
+document.getElementById('close').addEventListener('click',()=>letter.close());
+letter.addEventListener('click',e=>{if(e.target===letter)letter.close()});
+</script>
+</body>
+</html>
